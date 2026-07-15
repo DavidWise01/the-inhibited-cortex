@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>POSI-CORP · EPL Cortex</title><style>
+:root{--ink:#E7E0D4;--ink2:#DED6C7;--ink3:#d4cab6;--bg:#141210;--bg2:#1c1916;--card:#211d19;
+--orange:#FF6A00;--amber:#e6a817;--teal:#2dd4bf;--coral:#ff7a6a;--lit:#39ff8a;--bad:#ff3b3b;--inh:#c23434;--edge:#3a332b;
+--head:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--head);line-height:1.65;font-size:16px}
+.wrap{max-width:940px;margin:0 auto;padding:28px 20px 80px}
+header.m{border-bottom:3px solid var(--orange);padding-bottom:14px;margin-bottom:24px}
+.series{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--orange);text-transform:uppercase}
+h1{font-size:32px;margin:.25em 0 .1em;line-height:1.15}.sub{color:var(--ink3);font-style:italic;margin:0}
+h2{font-size:20px;margin:1.5em 0 .5em;border-left:4px solid var(--orange);padding-left:10px}
+p{margin:.7em 0}.k{color:var(--orange);font-weight:bold}
+canvas{display:block;width:100%;background:var(--bg2);border:1px solid var(--edge);border-radius:6px;margin:10px 0}
+.caption{font-family:var(--mono);font-size:11px;color:var(--ink3);margin:-4px 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--edge);border-left:4px solid var(--lit);border-radius:5px;padding:9px 11px;font-family:var(--mono);font-size:11.5px}
+.card.amber{border-left-color:var(--amber)}.card.fail{border-left-color:var(--bad);background:#2a1512}
+.card b{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:4px}
+.card.lit b{color:var(--lit)}.card.amber b{color:var(--amber)}.card.fail b{color:var(--bad)}
+.card .got{color:var(--ink);font-size:13px}.card .note{color:var(--ink3);margin-top:4px;line-height:1.45}
+.toddler{background:#241b10;border:1px dashed var(--amber);border-radius:8px;padding:12px 16px;margin:22px 0}
+.toddler b{color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.18em}
+.ledger{margin-top:30px;border-top:1px solid var(--edge);padding-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.tier{display:inline-block;padding:1px 7px;border-radius:3px;margin-right:6px;font-size:10px}
+.tier.l{background:#0e2c1a;color:var(--lit);border:1px solid var(--lit)}.tier.a{background:#2c230e;color:var(--amber);border:1px solid var(--amber)}
+footer{margin-top:24px;font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.leg{font-family:var(--mono);font-size:11px;color:var(--ink3);margin:4px 0 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}</style></head><body><div class="wrap">
+<header class="m"><div class="series">POSI-CORP · EPL CORTEX · FIVE-GENRE DISTILLATE, WIRED BILATERAL</div>
+<h1>The EPL Cortex</h1>
+<p class="sub">Fifteen excitatory tropes (the five boards' cuts) and fifteen inhibitory (the five boards' shadows), diffused 50/50 across two hemispheres, rebalanced to exact thirds of ethos, pathos, logos.</p></header>
+<p>Wiring spec: every node exists in <span class="k">both hemispheres at half weight</span> — bilateral redundancy, no lateralization, joined by callosum fibers linking mirrored pairs. Within each hemisphere the three channels are forced to <span class="k">1/3 · 1/3 · 1/3</span>: the raw corpus under-produces LOGOS, so the thirds constraint applies a <span class="k">+12.2% gain</span> to the witness channel and ~5% damping to ethos and pathos — the gain stage is computed live below. The inhibitory population (the worst-trope anti-corpus) totals <span class="k">102.0 against the excitatory 100.0</span>: the shadow outweighs the light, which is how it must be — a cortex with insufficient inhibition seizes.</p>
+<canvas id="c2d"></canvas>
+<div class="leg">channels:<i style="background:#2dd4bf"></i>ethos/mind<i style="background:#e6a817"></i>pathos/substrate<i style="background:#FF6A00"></i>logos/witness<i style="background:#c23434"></i>inhibitory (worst tropes) · node size ∝ half-weight · ring = post-gain</div>
+<div class="caption">2D · coronal section: left and right hemisphere, three EPL sectors each, excitatory filled / inhibitory red, callosum at midline</div>
+<canvas id="c3d"></canvas>
+<div class="caption">3D · the cortex: two point-cloud hemispheres, 30 nodes each (15 excitatory + 15 inhibitory), callosum fibers linking every mirrored pair. Drag to rotate.</div>
+<h2>Diagnostics — wiring re-verified at load</h2>
+<div class="cards" id="checks"></div>
+<div class="toddler"><b>TODDLER CORNER</b><p>We took the fifteen best story-pieces and the fifteen worst story-pieces from five kinds of stories. Then we built a pretend brain: two halves that each keep a full copy (so losing one half loses nothing), three equal rooms in each half — one for WHO you are, one for what HAPPENS to you, one for TELLING it true — and the bad pieces wired in as brakes, because a brain with no brakes can't think, it can only fire.</p></div>
+<div class="ledger"><span class="tier l">LIT</span> arithmetic recomputed live from embedded wiring table · <span class="tier a">AMBER</span> trope weights, toxicity scores, and slot assignments are single-rater editorial values. Red card = miswired cortex.</div>
+<footer>POSI-CORP EPL Cortex · single-file seed · zero network fetches · system fonts only · companion to Pañcaka + Triveṇī</footer>
+</div><script>
+
+function SGL(canvas){const ctx=canvas.getContext('2d');const S={rx:-0.28,ry:0.5,zoom:1,auto:true};
+function size(){const w=canvas.clientWidth;canvas.width=w*devicePixelRatio;canvas.height=Math.round(w*0.68)*devicePixelRatio;
+canvas.style.height=(w*0.68)+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}size();addEventListener('resize',size);
+function project(p){const[x,y,z]=p;const cy=Math.cos(S.ry),sy=Math.sin(S.ry),cx=Math.cos(S.rx),sx=Math.sin(S.rx);
+let X=x*cy+z*sy,Z=-x*sy+z*cy,Y=y*cx-Z*sx;Z=y*sx+Z*cx;const d=4.5,f=(canvas.clientWidth*0.38*S.zoom)/(d-Z*0.9);
+return[canvas.clientWidth/2+X*f,canvas.clientWidth*0.34-Y*f,f,Z];}
+const api={ctx,S,project,
+dot(p,r,c,a){const q=project(p);ctx.globalAlpha=a==null?1:a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(q[0],q[1],r*q[2]/90,0,7);ctx.fill();ctx.globalAlpha=1;},
+line(a,b,c,w,al){const p=project(a),q=project(b);ctx.globalAlpha=al==null?1:al;ctx.strokeStyle=c;ctx.lineWidth=w||1;
+ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.globalAlpha=1;},
+text3(p,s,c,f){const q=project(p);ctx.fillStyle=c;ctx.font=(f||10)+'px ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.fillText(s,q[0],q[1]);}};
+let px=0,py=0,drag=false;
+canvas.addEventListener('pointerdown',e=>{drag=true;S.auto=false;px=e.clientX;py=e.clientY;});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(!drag)return;S.ry+=(e.clientX-px)*0.008;S.rx+=(e.clientY-py)*0.008;px=e.clientX;py=e.clientY;});
+return api;}
+const CHECKS=[];function check(n,g,w,tier,note){CHECKS.push({n,got:JSON.stringify(g),want:JSON.stringify(w),
+pass:JSON.stringify(g)===JSON.stringify(w),tier,note:note||''});}
+function renderChecks(el){el.innerHTML=CHECKS.map(c=>{const cls=c.pass?(c.tier==='LIT'?'card lit':'card amber'):'card fail';
+return '<div class="'+cls+'"><b>'+(c.pass?c.tier:'FAIL')+' · '+c.n+'</b><span class="got">'+c.got+(c.pass?'':' ≠ '+c.want)+'</span>'+
+(c.note?'<div class="note">'+c.note+'</div>':'')+'</div>';}).join('');
+const f=CHECKS.filter(c=>!c.pass).length;if(f){const d=document.createElement('div');d.className='card fail';
+d.innerHTML='<b>GATE CLOSED</b><span class="got">'+f+' failure(s) — this cortex is miswired.</span>';el.prepend(d);}}
+function guard(fn,l){try{fn();}catch(e){const el=document.getElementById('checks');const d=document.createElement('div');
+d.className='card fail';d.innerHTML='<b>RUNTIME FAIL · '+l+'</b><span class="got">'+e.message+'</span>';el.prepend(d);}}
+
+/* ===================== PAPER EDIT BLOCK: wiring data ===================== */
+const SLOTC={E:'#2dd4bf',P:'#e6a817',L:'#FF6A00'};
+const SLOTN={E:'ETHOS · mind',P:'PATHOS · substrate',L:'LOGOS · witness'};
+const EX=[["fantasy","Herd","P",8.0],["fantasy","Horse","E",7.0],["fantasy","Song","L",5.6],
+["scifi","Other Mind","E",8.8],["scifi","Self-mod","P",6.6],["scifi","What-if","L",5.0],
+["horror","Revenant","L",7.7],["horror","Possession","P",6.6],["horror","Cosmic indiff.","E",5.8],
+["phil","The Cave","P",7.7],["phil","Know thyself","E",6.6],["phil","Doubt","L",5.6],
+["western","Stranger","E",7.2],["western","End of era","P",6.0],["western","Showdown","L",5.8]];
+const IN=[["fantasy","Chosen One","E",7.5],["fantasy","Born-evil race","P",8.5],["fantasy","Restoration end","L",5.5],
+["scifi","Lone genius","E",6.0],["scifi","Planet of hats","P",6.5],["scifi","Technobabble","L",7.0],
+["horror","Madness=monster","E",8.0],["horror","Sex=death","P",6.5],["horror","Burial-ground","L",6.0],
+["phil","Great Man","E",6.5],["phil","Ivory tower","P",6.0],["phil","Gotcha","L",7.0],
+["western","White/black hat","E",5.5],["western","Natives as scenery","P",9.0],["western","Violence=redemption","L",6.5]];
+const sum=a=>+a.reduce((s,x)=>s+x[3],0).toFixed(1);
+const bySlot=(a,s)=>+a.filter(x=>x[2]===s).reduce((v,x)=>v+x[3],0).toFixed(1);
+const GAIN={E:+(100/3/bySlot(EX,'E')).toFixed(4),P:+(100/3/bySlot(EX,'P')).toFixed(4),L:+(100/3/bySlot(EX,'L')).toFixed(4)};
+/* ========================================================================= */
+guard(()=>{
+check('excitatory total',sum(EX),100.0,'LIT','five boards close the century exactly — tuned hands flagged, arithmetic clean');
+check('inhibitory total',sum(IN),102.0,'AMBER','shadow > light by 2.0 — inhibition dominance, as a stable cortex requires');
+check('population 15 + 15',EX.length+'+'+IN.length,'15+15','LIT');
+check('genre × slot lattice complete',['fantasy','scifi','horror','phil','western'].every(g=>['E','P','L'].every(s=>
+EX.filter(x=>x[0]===g&&x[2]===s).length===1&&IN.filter(x=>x[0]===g&&x[2]===s).length===1)),true,'LIT','5 genres × 3 channels × 2 populations, one node per cell');
+check('hemispheric diffusion exact',[sum(EX)/2,+(sum(IN)/2).toFixed(1)],[50.0,51.0],'LIT','every node in both hemis at half weight');
+check('EPL gain stage',GAIN,{E:0.9416,P:0.9551,L:1.1223},'LIT','logos amplified +12.2%, ethos −5.8%, pathos −4.5% to hit exact thirds');
+check('post-gain thirds',['E','P','L'].map(s=>+(bySlot(EX,s)*GAIN[s]).toFixed(2)),[33.33,33.33,33.33],'LIT');
+check('heaviest inhibitory channel = PATHOS',bySlot(IN,'P')>bySlot(IN,'E')&&bySlot(IN,'P')>bySlot(IN,'L'),true,'AMBER','deleted/essentialized experience: the shared gravest sin');
+check('heaviest single brake',IN.reduce((a,x)=>x[3]>a[3]?x:a)[1],'Natives as scenery','AMBER','the Western\'s deletion of whole peoples — 9.0, max toxicity on the board');
+renderChecks(document.getElementById('checks'));
+},'checks');
+guard(()=>{
+const cv=document.getElementById('c2d'),ctx=cv.getContext('2d');
+function draw(){const w=cv.clientWidth,H=470;cv.width=w*devicePixelRatio;cv.height=H*devicePixelRatio;cv.style.height=H+'px';
+ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.clearRect(0,0,w,H);
+const cy=225,R=Math.min(w/4-30,175);
+[[-1,'LEFT HEMI'],[1,'RIGHT HEMI']].forEach(hemi=>{
+const cx=w/2+hemi[0]*(R+34);
+ctx.strokeStyle='#3a332b';ctx.lineWidth=1.5;ctx.beginPath();
+ctx.arc(cx,cy,R,Math.PI/2,Math.PI*1.5,hemi[0]===1);ctx.stroke();
+const sect={E:[0,''],P:[0,''],L:[0,'']};const keys=['E','P','L'];
+keys.forEach((s,i)=>{const a0=Math.PI/2+ (hemi[0]===-1?1:-1)*(i*Math.PI/3), a1=a0+(hemi[0]===-1?1:-1)*Math.PI/3;
+ctx.strokeStyle=SLOTC[s];ctx.globalAlpha=0.5;ctx.lineWidth=3;ctx.beginPath();
+ctx.arc(cx,cy,R+7,Math.min(a0,a1),Math.max(a0,a1));ctx.stroke();ctx.globalAlpha=1;
+const mid=(a0+a1)/2;
+ctx.fillStyle=SLOTC[s];ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';
+ctx.fillText(SLOTN[s].split(' · ')[0],cx+Math.cos(mid)*(R+24),cy+Math.sin(mid)*(R+24));
+const exs=EX.filter(x=>x[2]===s),ins=IN.filter(x=>x[2]===s);
+exs.forEach((x,j)=>{const t=(j+0.7)/(exs.length+0.4),a=a0+(a1-a0)*t,r=R*0.62;
+const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,sz=x[3]/2*1.6;
+ctx.fillStyle=SLOTC[s];ctx.beginPath();ctx.arc(px,py,sz,0,7);ctx.fill();
+ctx.strokeStyle=SLOTC[s];ctx.globalAlpha=0.55;ctx.beginPath();ctx.arc(px,py,sz*Math.sqrt(GAIN[s]),0,7);ctx.stroke();ctx.globalAlpha=1;
+if(hemi[0]===1){ctx.fillStyle='#d4cab6';ctx.font='9px ui-monospace,monospace';ctx.textAlign='left';
+ctx.fillText(x[1],px+sz+4,py+3);}});
+ins.forEach((x,j)=>{const t=(j+0.7)/(ins.length+0.4),a=a0+(a1-a0)*t,r=R*0.30;
+const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,sz=x[3]/2*1.3;
+ctx.fillStyle='#c23434';ctx.globalAlpha=0.85;ctx.beginPath();ctx.arc(px,py,sz,0,7);ctx.fill();ctx.globalAlpha=1;});});
+ctx.fillStyle='#E7E0D4';ctx.font='11px ui-monospace,monospace';ctx.textAlign='center';
+ctx.fillText(hemi[1]+' · 50.0 ex / 51.0 inh',cx,cy+R+40);});
+ctx.strokeStyle='#FF6A00';ctx.lineWidth=1;
+for(let i=0;i<9;i++){const y=cy-44+i*11;ctx.globalAlpha=0.5;ctx.beginPath();
+ctx.moveTo(w/2-30,y);ctx.quadraticCurveTo(w/2,y+(i%2?5:-5),w/2+30,y);ctx.stroke();ctx.globalAlpha=1;}
+ctx.fillStyle='#FF6A00';ctx.font='9px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('callosum',w/2,cy+72);}
+draw();addEventListener('resize',draw);
+},'draw2D');
+guard(()=>{
+const gl=SGL(document.getElementById('c3d'));
+let seeded=7;function rnd(){seeded=(seeded*16807)%2147483647;return seeded/2147483647;}
+const shell=[];for(let i=0;i<420;i++){const th=rnd()*Math.PI*2,ph=Math.acos(2*rnd()-1),r=0.92+rnd()*0.1;
+const x=r*Math.sin(ph)*Math.cos(th),y=r*Math.cos(ph)*0.78,z=r*Math.sin(ph)*Math.sin(th)*0.72;
+shell.push([x<0?x*0.9-0.16:x*0.9+0.16,y,z]);}
+function nodePos(x,hemiSign){const slotY={E:0.42,P:0,L:-0.42}[x[2]];
+const gi=['fantasy','scifi','horror','phil','western'].indexOf(x[0]);
+const a=(gi/5)*Math.PI-Math.PI/2;
+return[hemiSign*(0.55+0.28*Math.cos(a)),slotY+0.06*Math.sin(a*2),0.42*Math.sin(a)];}
+function frame(){const ctx=gl.ctx,cv=ctx.canvas;ctx.clearRect(0,0,cv.width,cv.height);
+if(gl.S.auto)gl.S.ry+=0.003;
+shell.forEach(p=>gl.dot(p,0.9,'#3a332b',0.7));
+EX.forEach(x=>{const L=nodePos(x,-1),R=nodePos(x,1);
+gl.line(L,R,'#FF6A00',0.6,0.28);
+[L,R].forEach(p=>gl.dot(p,x[3]/2*1.9,SLOTC[x[2]],0.95));});
+IN.forEach(x=>{[-1,1].forEach(h=>{const p=nodePos(x,h);
+gl.dot([p[0],p[1]-0.09,p[2]*1.06],x[3]/2*1.4,'#c23434',0.8);});});
+gl.text3([0,0.95,0],'ETHOS band','#2dd4bf',10);
+gl.text3([0,0.5,-0.85],'PATHOS band','#e6a817',10);
+gl.text3([0,-0.78,0],'LOGOS band (+12% gain)','#FF6A00',10);
+gl.text3([0,-1.15,0],'orange fibers = callosum · red = inhibitory population','#d4cab6',9);
+requestAnimationFrame(frame);}
+frame();
+},'draw3D');
+</script></body></html>
