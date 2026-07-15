@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 1400
+slug  : the-inhibited-cortex
+seal  : 7fb13ce06e7941d70893425233aeb1ee20f7cf95a0129d76a721d4185f98b209
+prev  : 1e89bc4ecf0114a1fd5ae5650af2d1316eb8dd5f9d4e01d52a4cb109161a23d4
+link  : 90fc30baeb84e21c3dfc73833228895c21ad0e929d85e1c5c2e456ec610cb2c9
+head  : 49024fcabf0167b52451950722e18d8e0c3c9f0b726cfbf113bc7f7c7330776e
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
